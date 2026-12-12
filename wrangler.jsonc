@@ -1,0 +1,14 @@
+// Configuração do Cloudflare Workers (hospedagem de arquivos estáticos).
+// O site não tem código de servidor: o Worker só entrega os arquivos da pasta out/,
+// gerada por `npm run build`. O _headers (em public/) é aplicado automaticamente.
+// Documentação: https://developers.cloudflare.com/workers/static-assets/
+{
+  // Precisa ser IGUAL ao nome do projeto no painel do Cloudflare.
+  "name": "emerson-personal",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // Endereço inexistente → página 404 do site (out/404.html), com status 404.
+    "not_found_handling": "404-page",
+  },
+}

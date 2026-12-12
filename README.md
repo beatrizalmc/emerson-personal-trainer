@@ -6,7 +6,7 @@
 
 Site profissional de um personal trainer real de Pirapozinho/SP, feito para converter visitantes em conversas no WhatsApp.
 
-**Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · Vitest · Playwright · Cloudflare Pages**
+**Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · Vitest · Playwright · Cloudflare Workers**
 
 </div>
 
@@ -19,7 +19,7 @@ Site profissional de um personal trainer real de Pirapozinho/SP, feito para conv
 - [Funcionalidades](#funcionalidades)
 - [Estrutura de pastas](#estrutura-de-pastas)
 - [Como rodar](#como-rodar)
-- [Publicação no Cloudflare Pages](#publicação-no-cloudflare-pages)
+- [Publicação no Cloudflare](#publicação-no-cloudflare)
 - [Como atualizar o conteúdo](#como-atualizar-o-conteúdo)
 - [Identidade visual](#identidade-visual)
 - [Testes e qualidade](#testes-e-qualidade)
@@ -46,7 +46,7 @@ Landing page de um cliente real: Emerson, profissional de Educação Física for
 | **Sem bibliotecas de UI, animação ou ícones**            | O accordion usa `<details>` nativo, o menu usa `<dialog>` nativo e as animações usam CSS + `IntersectionObserver`. São menos dependências e menos JavaScript, e a acessibilidade vem do próprio navegador.                                                 |
 | **Otimização própria de imagens**                        | A exportação estática não otimiza imagens sob demanda. O script `scripts/optimize-images.mjs` (com `sharp`) gera AVIF/WebP em vários tamanhos com hash no nome, e o componente `<Picture />` monta o `srcset`.                                             |
 | **Fontes hospedadas no próprio site**                    | Archivo (variável) e JetBrains Mono, via `next/font/local`. Não dependem do Google Fonts e não expõem o visitante a terceiros.                                                                                                                             |
-| **Cloudflare Pages**                                     | O plano gratuito permite uso comercial; o plano gratuito (Hobby) da Vercel é restrito a uso pessoal e não comercial.                                                                                                                                       |
+| **Cloudflare (Workers, arquivos estáticos)**             | O plano gratuito permite uso comercial; o plano gratuito (Hobby) da Vercel é restrito a uso pessoal e não comercial.                                                                                                                                       |
 
 ## Funcionalidades
 
@@ -64,6 +64,7 @@ Landing page de um cliente real: Emerson, profissional de Educação Física for
 ```text
 emerson-personal-trainer/
 ├── .github/workflows/ci.yml     # integração contínua
+├── wrangler.jsonc               # configuração do Cloudflare
 ├── public/
 │   └── _headers                 # cabeçalhos de segurança e cache (Cloudflare)
 ├── scripts/
@@ -121,9 +122,9 @@ npm run dev          # http://localhost:3000 (com selos REVISAR/PENDENTE)
 | `npm run check:content`                                 | Lista textos a revisar, pendências e fotos provisórias           |
 | `npm run validate`                                      | Tudo acima em sequência                                          |
 
-## Publicação no Cloudflare Pages
+## Publicação no Cloudflare
 
-O site é estático, então a hospedagem é gratuita: o plano Free do Cloudflare Pages permite uso comercial e não cobra pelo tráfego de arquivos estáticos.
+O site é estático, então a hospedagem é gratuita: no plano Free do Cloudflare, os arquivos estáticos são servidos sem custo.
 
 ### 1. Enviar o código para o GitHub
 
@@ -140,33 +141,37 @@ O site é estático, então a hospedagem é gratuita: o plano Free do Cloudflare
 
 ### 2. Criar o projeto no Cloudflare
 
+O Cloudflare publica o site como um **Worker só de arquivos estáticos** (sem código de servidor). A configuração está em `wrangler.jsonc`: o Worker entrega a pasta `out/` e aplica o `_headers`.
+
 1. Crie uma conta gratuita em [dash.cloudflare.com/sign-up](https://dash.cloudflare.com/sign-up).
-2. No painel, abra **Workers & Pages** → **Create application**. Siga para **Pages** (botão _Get started_ / _Continue to Pages_) e escolha **Import an existing Git repository**.
-3. Autorize o Cloudflare no GitHub, escolha o repositório e clique em **Begin setup**.
-4. Configure o build:
+2. No painel, abra **Workers & Pages** → **Create application** → **Import a repository** (ou _Connect to Git_), autorize o Cloudflare no GitHub e escolha o repositório.
+3. Configure:
 
-   | Campo                  | Valor                                                            |
-   | ---------------------- | ---------------------------------------------------------------- |
-   | Project name           | `emerson-personal` (vira `emerson-personal.pages.dev`)           |
-   | Production branch      | `main`                                                           |
-   | Framework preset       | **Next.js (Static HTML Export)**                                 |
-   | Build command          | `npm run build` ← troque o valor sugerido, para gerar as imagens |
-   | Build output directory | `out`                                                            |
+   | Campo          | Valor                                                       |
+   | -------------- | ----------------------------------------------------------- |
+   | Project name   | `emerson-personal`, **igual** ao `name` em `wrangler.jsonc` |
+   | Build command  | `npm run build`                                             |
+   | Deploy command | `npx wrangler deploy`                                       |
+   | Root directory | deixe em branco (raiz do repositório)                       |
 
-5. Em **Environment variables**, adicione:
+4. Em **Variables** (variáveis de build), adicione:
 
-   | Nome                   | Valor                                                           |
-   | ---------------------- | --------------------------------------------------------------- |
-   | `NODE_VERSION`         | `22`                                                            |
-   | `NEXT_PUBLIC_SITE_URL` | `https://emerson-personal.pages.dev` (o endereço final do site) |
+   | Nome                   | Valor                                                                             |
+   | ---------------------- | --------------------------------------------------------------------------------- |
+   | `NODE_VERSION`         | `22`                                                                              |
+   | `NEXT_PUBLIC_SITE_URL` | o endereço final do site, ex.: `https://emerson-personal.<sua-conta>.workers.dev` |
 
-6. Clique em **Save and Deploy**. Em cerca de 1 a 2 minutos o site está no ar.
+5. Clique em **Deploy**. O endereço aparece em **Settings → Domains & Routes**.
+
+> Se você escolher outro nome de projeto, mude também o `name` em `wrangler.jsonc`: os dois precisam ser iguais.
+
+**Testar como no Cloudflare, na sua máquina:** `npm run build && npx wrangler dev` (abre em http://localhost:8787, já com a página 404 e os cabeçalhos de segurança).
 
 ### 3. Atualizações
 
 Cada `git push` na branch `main` publica uma nova versão automaticamente. Outras branches ganham um endereço de pré-visualização próprio, útil para mostrar uma mudança ao Emerson antes de publicar.
 
-> Se o nome `emerson-personal` já estiver em uso, o Cloudflare sugere outro. Atualize `NEXT_PUBLIC_SITE_URL` com o endereço real e faça um novo deploy (**Deployments** → **Retry deployment**), para que canonical, sitemap e Open Graph usem o endereço certo.
+> Depois do primeiro deploy, confira se `NEXT_PUBLIC_SITE_URL` é exatamente o endereço do site e faça um novo deploy se precisar, para que canonical, sitemap e Open Graph usem o endereço certo.
 
 **Domínio próprio (opcional):** em **Custom domains**, aponte um domínio (ex.: `emersonpersonal.com.br`, comprado no Registro.br) e atualize `NEXT_PUBLIC_SITE_URL`. O certificado HTTPS é emitido sem custo.
 
