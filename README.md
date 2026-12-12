@@ -31,22 +31,22 @@ Site profissional de um personal trainer real de Pirapozinho/SP, feito para conv
 
 Landing page de um cliente real: Emerson, profissional de Educação Física formado pela Unesp, com 6 anos de experiência em academia (4 deles como personal trainer). Ele faz atendimento presencial em Pirapozinho/SP e consultoria on-line.
 
-**Objetivo de negócio:** apresentar o profissional, explicar os serviços e o método e levar o visitante a uma conversa no WhatsApp, já com uma mensagem pronta que diz o que ele procura. A maior parte do público chega pelo Instagram, no celular, então o projeto foi pensado primeiro para telas pequenas (*mobile-first*).
+**Objetivo de negócio:** apresentar o profissional, explicar os serviços e o método e levar o visitante a uma conversa no WhatsApp, já com uma mensagem pronta que diz o que ele procura. A maior parte do público chega pelo Instagram, no celular, então o projeto foi pensado primeiro para telas pequenas (_mobile-first_).
 
 **Princípio editorial:** nenhuma informação inventada. Não há números de alunos, avaliações, preços ou depoimentos fictícios. O que ainda não foi confirmado fica marcado no código e nunca aparece como fato no site publicado (veja [Antes de publicar](#antes-de-publicar)).
 
 ## Decisões técnicas
 
-| Decisão | Por quê |
-| --- | --- |
+| Decisão                                                  | Por quê                                                                                                                                                                                                                                                    |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Next.js com exportação estática** (`output: "export"`) | O HTML de todas as páginas é gerado no build: bom para SEO e pré-visualização de links, carregamento rápido e hospedagem gratuita em CDN, sem servidor. No futuro, um painel administrativo pode usar os recursos de servidor do Next.js no mesmo projeto. |
-| **Server Components por padrão** | As seções rodam só no build e não enviam JavaScript. Só são Client Components (`"use client"`) o header (rolagem e menu), o botão flutuante e o observador de animações. |
-| **TypeScript** | Tipos nos dados (serviços, FAQ, depoimentos) evitam erros ao editar conteúdo; por exemplo, um depoimento sem `autorizado: true` não compila. |
-| **Tailwind CSS v4** | Os tokens do design system ficam no próprio CSS (`@theme`) e viram classes (`bg-ink`, `text-action`...). |
-| **Sem bibliotecas de UI, animação ou ícones** | O accordion usa `<details>` nativo, o menu usa `<dialog>` nativo e as animações usam CSS + `IntersectionObserver`. São menos dependências e menos JavaScript, e a acessibilidade vem do próprio navegador. |
-| **Otimização própria de imagens** | A exportação estática não otimiza imagens sob demanda. O script `scripts/optimize-images.mjs` (com `sharp`) gera AVIF/WebP em vários tamanhos com hash no nome, e o componente `<Picture />` monta o `srcset`. |
-| **Fontes hospedadas no próprio site** | Archivo (variável) e JetBrains Mono, via `next/font/local`. Não dependem do Google Fonts e não expõem o visitante a terceiros. |
-| **Cloudflare Pages** | O plano gratuito permite uso comercial; o plano gratuito (Hobby) da Vercel é restrito a uso pessoal e não comercial. |
+| **Server Components por padrão**                         | As seções rodam só no build e não enviam JavaScript. Só são Client Components (`"use client"`) o header (rolagem e menu), o botão flutuante e o observador de animações.                                                                                   |
+| **TypeScript**                                           | Tipos nos dados (serviços, FAQ, depoimentos) evitam erros ao editar conteúdo; por exemplo, um depoimento sem `autorizado: true` não compila.                                                                                                               |
+| **Tailwind CSS v4**                                      | Os tokens do design system ficam no próprio CSS (`@theme`) e viram classes (`bg-ink`, `text-action`...).                                                                                                                                                   |
+| **Sem bibliotecas de UI, animação ou ícones**            | O accordion usa `<details>` nativo, o menu usa `<dialog>` nativo e as animações usam CSS + `IntersectionObserver`. São menos dependências e menos JavaScript, e a acessibilidade vem do próprio navegador.                                                 |
+| **Otimização própria de imagens**                        | A exportação estática não otimiza imagens sob demanda. O script `scripts/optimize-images.mjs` (com `sharp`) gera AVIF/WebP em vários tamanhos com hash no nome, e o componente `<Picture />` monta o `srcset`.                                             |
+| **Fontes hospedadas no próprio site**                    | Archivo (variável) e JetBrains Mono, via `next/font/local`. Não dependem do Google Fonts e não expõem o visitante a terceiros.                                                                                                                             |
+| **Cloudflare Pages**                                     | O plano gratuito permite uso comercial; o plano gratuito (Hobby) da Vercel é restrito a uso pessoal e não comercial.                                                                                                                                       |
 
 ## Funcionalidades
 
@@ -110,16 +110,16 @@ npm install          # também gera as imagens otimizadas
 npm run dev          # http://localhost:3000 (com selos REVISAR/PENDENTE)
 ```
 
-| Comando | O que faz |
-| --- | --- |
-| `npm run dev` | Servidor de desenvolvimento |
-| `npm run build` | Gera o site estático na pasta `out/` |
-| `npm run preview` | Serve a pasta `out/` em http://localhost:4173 (como em produção) |
-| `npm run lint` · `npm run typecheck` · `npm run format` | Qualidade de código |
-| `npm test` | Testes unitários e de componentes |
-| `npm run test:e2e` | Testes de ponta a ponta no site construído |
-| `npm run check:content` | Lista textos a revisar, pendências e fotos provisórias |
-| `npm run validate` | Tudo acima em sequência |
+| Comando                                                 | O que faz                                                        |
+| ------------------------------------------------------- | ---------------------------------------------------------------- |
+| `npm run dev`                                           | Servidor de desenvolvimento                                      |
+| `npm run build`                                         | Gera o site estático na pasta `out/`                             |
+| `npm run preview`                                       | Serve a pasta `out/` em http://localhost:4173 (como em produção) |
+| `npm run lint` · `npm run typecheck` · `npm run format` | Qualidade de código                                              |
+| `npm test`                                              | Testes unitários e de componentes                                |
+| `npm run test:e2e`                                      | Testes de ponta a ponta no site construído                       |
+| `npm run check:content`                                 | Lista textos a revisar, pendências e fotos provisórias           |
+| `npm run validate`                                      | Tudo acima em sequência                                          |
 
 ## Publicação no Cloudflare Pages
 
@@ -141,23 +141,23 @@ O site é estático, então a hospedagem é gratuita: o plano Free do Cloudflare
 ### 2. Criar o projeto no Cloudflare
 
 1. Crie uma conta gratuita em [dash.cloudflare.com/sign-up](https://dash.cloudflare.com/sign-up).
-2. No painel, abra **Workers & Pages** → **Create application**. Siga para **Pages** (botão *Get started* / *Continue to Pages*) e escolha **Import an existing Git repository**.
+2. No painel, abra **Workers & Pages** → **Create application**. Siga para **Pages** (botão _Get started_ / _Continue to Pages_) e escolha **Import an existing Git repository**.
 3. Autorize o Cloudflare no GitHub, escolha o repositório e clique em **Begin setup**.
 4. Configure o build:
 
-   | Campo | Valor |
-   | --- | --- |
-   | Project name | `emerson-personal` (vira `emerson-personal.pages.dev`) |
-   | Production branch | `main` |
-   | Framework preset | **Next.js (Static HTML Export)** |
-   | Build command | `npm run build` ← troque o valor sugerido, para gerar as imagens |
-   | Build output directory | `out` |
+   | Campo                  | Valor                                                            |
+   | ---------------------- | ---------------------------------------------------------------- |
+   | Project name           | `emerson-personal` (vira `emerson-personal.pages.dev`)           |
+   | Production branch      | `main`                                                           |
+   | Framework preset       | **Next.js (Static HTML Export)**                                 |
+   | Build command          | `npm run build` ← troque o valor sugerido, para gerar as imagens |
+   | Build output directory | `out`                                                            |
 
 5. Em **Environment variables**, adicione:
 
-   | Nome | Valor |
-   | --- | --- |
-   | `NODE_VERSION` | `22` |
+   | Nome                   | Valor                                                           |
+   | ---------------------- | --------------------------------------------------------------- |
+   | `NODE_VERSION`         | `22`                                                            |
    | `NEXT_PUBLIC_SITE_URL` | `https://emerson-personal.pages.dev` (o endereço final do site) |
 
 6. Clique em **Save and Deploy**. Em cerca de 1 a 2 minutos o site está no ar.
@@ -204,11 +204,11 @@ Proporções: `hero` e `sobre` na vertical (4:5), `presencial` e `online` na hor
 
 Cada item tem um `status`:
 
-| Status | No desenvolvimento | No site publicado |
-| --- | --- | --- |
-| `"aprovado"` | normal | aparece |
-| `"revisar"` | selo **REVISAR** | aparece |
-| `"pendente"` | selo **PENDENTE** | **oculto** |
+| Status       | No desenvolvimento | No site publicado |
+| ------------ | ------------------ | ----------------- |
+| `"aprovado"` | normal             | aparece           |
+| `"revisar"`  | selo **REVISAR**   | aparece           |
+| `"pendente"` | selo **PENDENTE**  | **oculto**        |
 
 Depois que o Emerson validar um texto, mude o `status` dele para `"aprovado"`.
 
@@ -224,15 +224,15 @@ Em `src/config/site.ts`, preencha `cref.number` e mude `status` para `"aprovado"
 
 O monograma foi vetorizado a partir do arquivo original (PNG 357×293). O nome usa a fonte **Alfa Slab One** (OFL), convertida em curvas. Os arquivos ficam em `src/assets/brand/`.
 
-| Token | Cor | Uso |
-| --- | --- | --- |
-| `ink` | `#0F0F10` | fundos escuros, texto principal |
-| `paper` | `#F5F3EF` | fundo claro |
-| `linen` | `#E9E5DE` | fundo claro alternativo |
-| `brand` | `#FF0000` | vermelho exato do logo; destaques sobre fundo escuro |
-| `action` | `#D7080F` | botões (texto branco com contraste 5,34:1) |
-| `action-deep` | `#A80610` | hover e pressionado |
-| `stone` / `mist` | `#66625C` / `#A9A6A0` | texto secundário (claro / escuro) |
+| Token            | Cor                   | Uso                                                  |
+| ---------------- | --------------------- | ---------------------------------------------------- |
+| `ink`            | `#0F0F10`             | fundos escuros, texto principal                      |
+| `paper`          | `#F5F3EF`             | fundo claro                                          |
+| `linen`          | `#E9E5DE`             | fundo claro alternativo                              |
+| `brand`          | `#FF0000`             | vermelho exato do logo; destaques sobre fundo escuro |
+| `action`         | `#D7080F`             | botões (texto branco com contraste 5,34:1)           |
+| `action-deep`    | `#A80610`             | hover e pressionado                                  |
+| `stone` / `mist` | `#66625C` / `#A9A6A0` | texto secundário (claro / escuro)                    |
 
 Tipografia: **Archivo** variável (títulos condensados em caixa alta com a classe `display`; texto em largura normal) e **JetBrains Mono** em rótulos (classe `label`). Elemento gráfico: **anilhas crescentes** (`<PlateBar />` e o método), símbolo de progressão tirado do monograma.
 
@@ -253,7 +253,7 @@ npm run build && npx playwright install chromium && npm run test:e2e
 
 - **Acessibilidade:** HTML semântico, um `h1` por página, link "Pular para o conteúdo", foco visível, alvos de toque de no mínimo 44 px, contrastes AA conferidos, `<details>` e `<dialog>` nativos, avisos "abre em nova aba" para leitores de tela e respeito a `prefers-reduced-motion`.
 - **SEO:** título e descrição com a cidade, canonical, Open Graph e Twitter Card com imagem própria, favicon, `sitemap.xml`, `robots.txt` e JSON-LD (`LocalBusiness`, `Person`, `FAQPage`, `WebSite`) com área de atendimento (Pirapozinho, Presidente Prudente e Tarabai), sem endereço de rua, avaliações ou preços.
-- **Desempenho:** HTML estático, imagens AVIF/WebP responsivas com largura e altura definidas, foto principal pré-carregada com prioridade e as demais com *lazy loading*, fontes locais com `font-display: swap`. Em uma auditoria Lighthouse local (build servido em `localhost`), as quatro categorias marcaram 100 no celular e no desktop. Os números em produção podem variar; vale rodar o PageSpeed Insights depois de publicar.
+- **Desempenho:** HTML estático, imagens AVIF/WebP responsivas com largura e altura definidas, foto principal pré-carregada com prioridade e as demais com _lazy loading_, fontes locais com `font-display: swap`. Em uma auditoria Lighthouse local (build servido em `localhost`), as quatro categorias marcaram 100 no celular e no desktop. Os números em produção podem variar; vale rodar o PageSpeed Insights depois de publicar.
 - **Segurança e privacidade:** sem formulários, cookies, analytics ou credenciais no código. `public/_headers` define CSP, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` e HSTS. A CSP permite scripts inline porque a exportação estática do Next.js os usa. Há uma política de privacidade alinhada à LGPD.
 
 ## Antes de publicar
