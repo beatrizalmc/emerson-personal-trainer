@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design system — tokens
+   Cada token vira uma classe do Tailwind: --color-ink → bg-ink, text-ink...
+   ========================================================================== */
+@theme {
+  /* Cores base */
+  --color-ink: #0f0f10; /* Tinta: fundos escuros, texto principal */
+  --color-graphite: #1c1c1e; /* Grafite: superfícies sobre o escuro */
+  --color-graphite-2: #2a2a2d; /* Grafite 2: divisores no escuro */
+  --color-paper: #f5f3ef; /* Papel: fundo claro principal */
+  --color-linen: #e9e5de; /* Linho: fundo claro alternativo */
+
+  /* Texto secundário (contraste AA conferido) */
+  --color-stone: #66625c; /* sobre Papel 5,47:1 · sobre Linho 4,83:1 */
+  --color-stone-dark: #3a3734; /* corpo de texto suave no claro */
+  --color-mist: #a9a6a0; /* sobre Tinta 7,89:1 */
+  --color-mist-light: #d9d6d0; /* corpo de texto suave no escuro */
+
+  /* Vermelho da marca */
+  --color-brand: #ff0000; /* logo e destaques sobre Tinta (4,79:1) */
+  --color-action: #d7080f; /* botões: texto branco 5,34:1 */
+  --color-action-deep: #a80610; /* hover / pressionado */
+
+  /* Tipografia (variáveis criadas pelo next/font em src/app/fonts.ts) */
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Movimento */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Título de impacto: Archivo condensado, extra negrito, caixa alta. */
+@utility display {
+  font-weight: 800;
+  font-stretch: 72%;
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+/* Rótulo técnico em monoespaçada. */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Container padrão das seções. */
+@utility container-site {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-padding-top: 5rem; /* compensa o header fixo nas âncoras */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-action);
+    color: #fff;
+  }
+}
+
+/* ==========================================================================
+   Movimento — só para quem não pediu "reduzir movimento"
+   A classe .js é adicionada por um script mínimo no <head>; sem JavaScript,
+   todo o conteúdo aparece normalmente.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.6s var(--ease-out-soft),
+      transform 0.6s var(--ease-out-soft);
+  }
+
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Trava a rolagem da página enquanto o menu mobile (<dialog>) está aberto. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Quem pediu "reduzir movimento" no sistema não vê transições nem animações. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
