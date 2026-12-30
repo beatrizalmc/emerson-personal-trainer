@@ -16,29 +16,4 @@ export interface Principio extends WithStatus {
 }
 
 /** Princípios de trabalho (diferenciais). Propostas — validar com o Emerson. */
-// export const principios: Principio[] = [
-//   {
-//     id: "tecnica",
-//     title: "Técnica antes de carga",
-//     description: "Executar bem vem primeiro. A carga acompanha a sua evolução.",
-//     status: "revisar",
-//   },
-//   {
-//     id: "rotina",
-//     title: "Treino que cabe na rotina",
-//     description: "O plano parte da agenda que você tem, não da ideal.",
-//     status: "revisar",
-//   },
-//   {
-//     id: "ponto-de-partida",
-//     title: "Respeito ao seu ponto de partida",
-//     description: "Iniciante, atleta, idoso ou em retorno: cada um começa de onde está.",
-//     status: "revisar",
-//   },
-//   {
-//     id: "progressao",
-//     title: "Progressão acompanhada",
-//     description: "Ajustes planejados para o treino evoluir junto com você.",
-//     status: "revisar",
-//   },
-// ];
+export const principios: Principio[] = [];
