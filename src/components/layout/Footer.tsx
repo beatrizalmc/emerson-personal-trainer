@@ -16,14 +16,14 @@ export function Footer() {
   return (
     <footer id="rodape" className="border-t border-graphite-2 bg-ink text-mist">
       <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:py-20">
-        <div className="flex flex-col gap-5 lg:col-span-4">
+        <div className="flex flex-col gap-5 lg:col-span-5">
           <Image src={logoCompleto} alt={site.name} className="h-24 w-auto self-start" />
           <p className="max-w-xs text-[15px] leading-relaxed">
             Personal trainer presencial em {location.city}/{location.state} e consultoria on-line.
           </p>
         </div>
 
-        <nav aria-label="Rodapé" className="lg:col-span-3">
+        <nav aria-label="Rodapé" className="lg:col-span-4">
           <h2 className="label mb-4 text-paper">Navegação</h2>
           <ul className="flex flex-col gap-1 text-[15px]">
             {navigation.map((item) => (
@@ -39,7 +39,7 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-3">
           <h2 className="label mb-4 text-paper">Contato</h2>
           <ul className="flex flex-col gap-1 text-[15px]">
             <li>
