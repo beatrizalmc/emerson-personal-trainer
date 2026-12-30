@@ -53,15 +53,12 @@ export function Hero() {
 
       <div className="container-site relative pt-4 pb-16 sm:pt-8 lg:flex lg:min-h-[min(100svh,960px)] lg:flex-col lg:justify-center lg:pt-32 lg:pb-20">
         <div className="flex max-w-[720px] flex-col gap-6 lg:gap-8">
-          <p className="label text-mist">
-            Personal trainer · {location.city}/{location.state} · Consultoria on-line
-          </p>
           <h1 id="hero-title" className="display text-[2.625rem] sm:text-6xl lg:text-[5.25rem]">
             Treino com direção, do primeiro dia à <span className="text-brand">próxima meta.</span>
           </h1>
           <p className="max-w-[560px] text-base leading-relaxed text-mist-light sm:text-lg lg:text-[19px]">
-            Personal presencial em {location.city} e consultoria on-line. Seu treino é planejado a
-            partir do seu nível, da sua rotina e do que você quer alcançar — seja começar do zero,
+            Personal em {location.city} e região e consultoria on-line. Seu treino é planejado a 
+            partir do seu nível, da sua rotina e do que você quer alcançar — seja começar do zero, 
             ganhar massa muscular ou correr melhor.
           </p>
           <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:gap-6">
