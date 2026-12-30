@@ -27,8 +27,7 @@ export const servicosPrincipais: ServicoPrincipal[] = [
     id: "presencial",
     label: "",
     title: "Personal trainer presencial",
-    description:
-      "Treino acompanhado de perto, na academia onde você já treina.",
+    description: "Treino acompanhado de perto, na academia onde você já treina.",
     items: [
       "Correção de execução em cada exercício",
       "Planejamento ajustado conforme a sua evolução",

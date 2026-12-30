@@ -11,7 +11,8 @@ export const metodo: EtapaMetodo[] = [
   {
     id: "conversa",
     title: "Conversa inicial",
-    description: "Pelo WhatsApp ou outro meio: seu objetivo, sua rotina e o seu histórico com treino.",
+    description:
+      "Pelo WhatsApp ou outro meio: seu objetivo, sua rotina e o seu histórico com treino.",
     status: "revisar",
   },
   {

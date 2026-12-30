@@ -57,8 +57,8 @@ export function Hero() {
             Treino com direção, do primeiro dia à <span className="text-brand">próxima meta.</span>
           </h1>
           <p className="max-w-[560px] text-base leading-relaxed text-mist-light sm:text-lg lg:text-[19px]">
-            Personal em {location.city} e região e consultoria on-line. Seu treino é planejado a 
-            partir do seu nível, da sua rotina e do que você quer alcançar — seja começar do zero, 
+            Personal em {location.city} e região e consultoria on-line. Seu treino é planejado a
+            partir do seu nível, da sua rotina e do que você quer alcançar — seja começar do zero,
             ganhar massa muscular ou correr melhor.
           </p>
           <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:gap-6">
