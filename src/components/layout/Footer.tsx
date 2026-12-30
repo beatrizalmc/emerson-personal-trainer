@@ -63,17 +63,6 @@ export function Footer() {
             </li>
           </ul>
         </div>
-
-        <div className="lg:col-span-3">
-          <h2 className="label mb-4 text-paper">Atendimento</h2>
-          <ul className="flex flex-col gap-2 text-[15px] leading-relaxed">
-            <li>
-              Presencial em {location.city}/{location.state}
-            </li>
-            <li>{location.nearby.join(" e ")} sob consulta</li>
-            <li>Consultoria on-line</li>
-          </ul>
-        </div>
       </div>
 
       <div className="border-t border-graphite-2">

@@ -25,14 +25,14 @@ export interface ServicoAvulso extends WithStatus {
 export const servicosPrincipais: ServicoPrincipal[] = [
   {
     id: "presencial",
-    label: "Presencial · Pirapozinho/SP",
+    label: "",
     title: "Personal trainer presencial",
     description:
-      "Treino acompanhado de perto, na academia onde você já treina — qualquer uma de Pirapozinho.",
+      "Treino acompanhado de perto, na academia onde você já treina.",
     items: [
       "Correção de execução em cada exercício",
       "Planejamento ajustado conforme a sua evolução",
-      "Presidente Prudente e Tarabai sob consulta",
+      "Presidente Prudente, Tarabai e região sob consulta",
     ],
     ctaLabel: "Quero o presencial",
     topic: "presencial",
@@ -41,7 +41,7 @@ export const servicosPrincipais: ServicoPrincipal[] = [
   },
   {
     id: "online",
-    label: "On-line · De onde você estiver",
+    label: "",
     title: "Consultoria on-line",
     description:
       "Planejamento profissional para quem treina sozinho, com o treino organizado no celular.",

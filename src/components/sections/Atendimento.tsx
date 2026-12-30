@@ -21,7 +21,6 @@ export function Atendimento({ number }: { number: string }) {
           label="Atendimento"
           title="Escolha como você quer treinar."
           titleId="atendimento-title"
-          description="Acompanhamento presencial ou a distância — e, se preferir começar com algo pontual, avaliação física ou montagem de treino avulsas."
         />
 
         <div className="grid gap-14 md:grid-cols-2 md:gap-10">

@@ -26,7 +26,7 @@ export function Metodo({ number }: { number: string }) {
           label="Método"
           title="Cada etapa acrescenta carga."
           titleId="metodo-title"
-          description="Do primeiro contato à progressão: um processo claro, para você saber o que esperar desde o início."
+          description=""
           tone="dark"
         />
 
