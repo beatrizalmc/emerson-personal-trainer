@@ -42,49 +42,6 @@ export function Sobre({ number }: { number: string }) {
               </p>
             ))}
           </div>
-
-          <dl className="grid gap-6 border-t border-graphite-2 pt-8 sm:grid-cols-2">
-            <div>
-              <dt className="label mb-2 text-xs text-mist">Formação</dt>
-              {formacao.map((item) => (
-                <dd key={item.id} className="font-semibold">
-                  {item.label} · {item.institution}
-                  {"note" in item && item.note && (
-                    <span className="font-normal text-mist"> ({item.note})</span>
-                  )}
-                  <StatusBadge status={item.status} />
-                </dd>
-              ))}
-            </div>
-            <div>
-              <dt className="label mb-2 text-xs text-mist">Experiência</dt>
-              <dd className="font-semibold">{professional.experience.summary}</dd>
-            </div>
-            {isVisible(cref.status) && (
-              <div>
-                <dt className="label mb-2 text-xs text-mist">Registro profissional</dt>
-                <dd className="font-semibold">
-                  CREF {cref.number || "[número]"}
-                  <StatusBadge status={cref.status} />
-                </dd>
-              </div>
-            )}
-          </dl>
-
-          <div className="flex flex-col gap-6">
-            <h3 className="label text-paper">Como eu trabalho</h3>
-            <ul className="grid gap-x-10 sm:grid-cols-2">
-              {visibleItems(principios).map((p) => (
-                <li key={p.id} className="border-t border-graphite-2 py-5" data-reveal>
-                  <p className="text-lg font-bold">
-                    {p.title}
-                    <StatusBadge status={p.status} />
-                  </p>
-                  <p className="mt-1.5 leading-relaxed text-mist">{p.description}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </div>
     </section>

@@ -23,7 +23,7 @@ export function Footer() {
           </p>
         </div>
 
-        <nav aria-label="Rodapé" className="lg:col-span-2">
+        <nav aria-label="Rodapé" className="lg:col-span-3">
           <h2 className="label mb-4 text-paper">Navegação</h2>
           <ul className="flex flex-col gap-1 text-[15px]">
             {navigation.map((item) => (
@@ -39,7 +39,7 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div className="lg:col-span-3">
+        <div className="lg:col-span-4">
           <h2 className="label mb-4 text-paper">Contato</h2>
           <ul className="flex flex-col gap-1 text-[15px]">
             <li>
