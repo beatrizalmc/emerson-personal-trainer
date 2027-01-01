@@ -23,7 +23,7 @@ export function TextLink({ href, external = false, className, children, ...props
       {children}
       <ArrowRightIcon
         size={18}
-        className="transition-transform duration-200 group-hover:translate-x-1"
+        className="transition-[translate] duration-300 ease-out-soft group-hover:translate-x-1.5"
       />
       {external && (
         <>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
+import { fillEffect } from "@/components/ui/ButtonLink";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/icons";
 
@@ -40,7 +41,8 @@ export function FloatingWhatsApp() {
       tabIndex={visible ? 0 : -1}
       data-testid="floating-whatsapp"
       className={cn(
-        "fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 inline-flex min-h-14 items-center gap-2.5 rounded-[2px] bg-action px-5 font-semibold text-white shadow-[0_8px_24px_rgba(15,15,16,0.35)] transition-[opacity,transform] duration-300 hover:bg-action-deep lg:hidden",
+        "fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 inline-flex min-h-14 items-center gap-2.5 rounded-[2px] bg-action px-5 font-semibold text-white shadow-[0_8px_24px_rgba(15,15,16,0.35)] transition-[opacity,transform] duration-300 before:bg-action-deep lg:hidden",
+        fillEffect,
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
       )}
     >

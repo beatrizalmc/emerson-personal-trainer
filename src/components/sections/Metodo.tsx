@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { metodo } from "@/data/metodo";
 import { visibleItems } from "@/lib/content";
+import { revealDelay } from "@/lib/motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 
@@ -26,7 +27,6 @@ export function Metodo({ number }: { number: string }) {
           label="Método"
           title="Cada etapa acrescenta carga."
           titleId="metodo-title"
-          description=""
           tone="dark"
         />
 
@@ -47,13 +47,13 @@ export function Metodo({ number }: { number: string }) {
                 <li
                   key={etapa.id}
                   className="flex flex-col gap-3"
-                  style={{ "--progress": progress } as CSSProperties}
+                  style={{ "--progress": progress, ...revealDelay(index, 120) } as CSSProperties}
                   data-reveal
                 >
                   {/* Anilha: deitada no celular, em pé no desktop */}
                   <div aria-hidden className="mb-3 flex h-3 items-center lg:mb-8 lg:h-[140px]">
                     <span
-                      className={`block h-3 w-[calc(var(--progress)*100%)] lg:h-[calc(44px+var(--progress)*96px)] lg:w-3 ${last ? "bg-brand" : "bg-paper"}`}
+                      className={`plate block h-3 w-[calc(var(--progress)*100%)] lg:h-[calc(44px+var(--progress)*96px)] lg:w-3 ${last ? "bg-brand" : "bg-paper"}`}
                     />
                   </div>
                   <span className="label text-brand">{String(index + 1).padStart(2, "0")}</span>

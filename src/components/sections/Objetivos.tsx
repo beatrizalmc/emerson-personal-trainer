@@ -1,5 +1,6 @@
 import { objetivos } from "@/data/objetivos";
 import { visibleItems } from "@/lib/content";
+import { revealDelay } from "@/lib/motion";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -36,12 +37,13 @@ export function Objetivos({ number }: { number: string }) {
           {items.map((item, index) => (
             <li
               key={item.id}
-              className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-ink/15 py-8 last:border-b sm:grid-cols-[3.5rem_1fr]"
+              className="group grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-ink/15 py-8 last:border-b sm:grid-cols-[3.5rem_1fr]"
               data-reveal
+              style={revealDelay(index, 70)}
             >
               <span className="label pt-2 text-action">{String(index + 1).padStart(2, "0")}</span>
               <div className="flex flex-col gap-3">
-                <h3 className="text-2xl font-bold lg:text-[1.75rem]">
+                <h3 className="text-2xl font-bold transition-[translate] duration-500 ease-out-soft lg:text-[1.75rem] lg:group-hover:translate-x-2">
                   {item.title}
                   <StatusBadge status={item.status} />
                 </h3>

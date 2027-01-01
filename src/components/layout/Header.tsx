@@ -55,7 +55,10 @@ export function Header() {
           <ul className="flex items-center gap-8 text-[15px] font-medium text-paper">
             {navigation.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="py-2 underline-offset-[6px] hover:underline">
+                <a
+                  href={item.href}
+                  className="relative py-2 after:absolute after:inset-x-0 after:bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out-soft hover:after:scale-x-100 focus-visible:after:scale-x-100"
+                >
                   {item.label}
                 </a>
               </li>

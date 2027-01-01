@@ -14,11 +14,23 @@ export interface ButtonLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement>
   children: ReactNode;
 }
 
+/**
+ * Cada variante define a cor de fundo e a cor que "preenche" o botão no hover
+ * (o pseudo-elemento ::before, que cresce da esquerda para a direita).
+ */
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-action text-white hover:bg-action-deep active:bg-action-deep",
-  dark: "bg-ink text-paper hover:bg-graphite active:bg-graphite",
-  "outline-light": "border border-paper/35 text-paper hover:border-paper hover:bg-paper/5",
+  primary: "bg-action text-white before:bg-action-deep",
+  dark: "bg-ink text-paper before:bg-action hover:text-white focus-visible:text-white",
+  "outline-light":
+    "border border-paper/35 text-paper before:bg-action hover:border-action hover:text-white focus-visible:border-action focus-visible:text-white",
 };
+
+/**
+ * Preenchimento animado (o elemento que usa precisa ter position: relative ou fixed).
+ * Com "reduzir movimento" ativado, vira uma troca de cor instantânea.
+ */
+export const fillEffect =
+  "isolate overflow-hidden before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:transition-transform before:duration-500 before:ease-out-soft hover:before:scale-x-100 focus-visible:before:scale-x-100 active:before:scale-x-100";
 
 const sizes: Record<ButtonSize, string> = {
   md: "min-h-12 px-5 text-[15px]",
@@ -40,7 +52,8 @@ export function ButtonLink({
     <a
       href={href}
       className={cn(
-        "inline-flex items-center justify-center gap-3 rounded-[2px] font-semibold transition-colors duration-200",
+        "group/btn relative inline-flex items-center justify-center gap-3 rounded-[2px] font-semibold transition-[color,border-color] duration-300",
+        fillEffect,
         variants[variant],
         sizes[size],
         className,

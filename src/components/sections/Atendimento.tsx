@@ -1,5 +1,6 @@
 import { servicosAvulsos, servicosPrincipais } from "@/data/atendimento";
 import { visibleItems } from "@/lib/content";
+import { revealDelay } from "@/lib/motion";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { Picture } from "@/components/ui/Picture";
@@ -24,28 +25,32 @@ export function Atendimento({ number }: { number: string }) {
         />
 
         <div className="grid gap-14 md:grid-cols-2 md:gap-10">
-          {visibleItems(servicosPrincipais).map((servico) => (
+          {visibleItems(servicosPrincipais).map((servico, index) => (
             <article
               key={servico.id}
-              className="flex flex-col gap-6"
+              className="group flex flex-col gap-6"
               aria-labelledby={`servico-${servico.id}`}
               data-reveal
+              style={revealDelay(index)}
             >
               <div className="aspect-video overflow-hidden bg-linen">
                 <Picture
                   image={servico.image}
                   sizes="(min-width: 768px) 50vw, 100vw"
-                  className="size-full object-cover"
+                  className="size-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.03]"
                 />
               </div>
-              <p className="label text-xs text-stone">{servico.label}</p>
-              <h3
-                id={`servico-${servico.id}`}
-                className="-mt-2 text-[1.75rem] leading-tight font-bold lg:text-[2.125rem]"
-              >
-                {servico.title}
-                <StatusBadge status={servico.status} />
-              </h3>
+              <div className="flex flex-col gap-2">
+                {/* O rótulo é opcional: vazio em src/data/atendimento.ts, não ocupa espaço. */}
+                {servico.label && <p className="label text-xs text-stone">{servico.label}</p>}
+                <h3
+                  id={`servico-${servico.id}`}
+                  className="text-[1.75rem] leading-tight font-bold lg:text-[2.125rem]"
+                >
+                  {servico.title}
+                  <StatusBadge status={servico.status} />
+                </h3>
+              </div>
               <p className="text-[17px] leading-relaxed text-stone-dark">{servico.description}</p>
               <ul className="border-b border-ink/12">
                 {servico.items.map((item) => (
@@ -56,7 +61,10 @@ export function Atendimento({ number }: { number: string }) {
               </ul>
               <WhatsAppButton topic={servico.topic} variant="dark" className="self-start">
                 {servico.ctaLabel}
-                <ArrowRightIcon size={18} className="text-brand" />
+                <ArrowRightIcon
+                  size={18}
+                  className="text-brand transition-[color,translate] duration-300 group-hover/btn:translate-x-1 group-hover/btn:text-white"
+                />
               </WhatsAppButton>
             </article>
           ))}
@@ -67,8 +75,13 @@ export function Atendimento({ number }: { number: string }) {
             <p className="label mb-2.5 text-xs text-stone">Serviços avulsos</p>
             <p className="text-[1.375rem] leading-snug font-bold">Para começar com algo pontual.</p>
           </div>
-          {visibleItems(servicosAvulsos).map((servico) => (
-            <div key={servico.id} className="flex flex-col gap-3" data-reveal>
+          {visibleItems(servicosAvulsos).map((servico, index) => (
+            <div
+              key={servico.id}
+              className="flex flex-col gap-3"
+              data-reveal
+              style={revealDelay(index + 1)}
+            >
               <h3 className="text-[1.375rem] font-bold">
                 {servico.title}
                 <StatusBadge status={servico.status} />

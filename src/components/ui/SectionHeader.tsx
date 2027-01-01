@@ -28,6 +28,7 @@ export function SectionHeader({
   const dark = tone === "dark";
   return (
     <div
+      data-reveal
       className={cn(
         "flex flex-col gap-6",
         layout === "split" && "lg:flex-row lg:items-end lg:justify-between lg:gap-10",

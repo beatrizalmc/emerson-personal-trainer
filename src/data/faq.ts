@@ -30,7 +30,7 @@ export const faq: Pergunta[] = [
     id: "presencial",
     question: "Como funciona o atendimento presencial?",
     answer:
-      "Acompanho seu treino na academia em que você já treina, em Pirapozinho, orientando a execução de cada exercício. Atendimentos em Presidente Prudente e Tarabai podem ser combinados.",
+      "Acompanho seu treino na academia em que você já treina, orientando a execução de cada exercício. Atendimentos em Presidente Prudente, Tarabai e região podem ser combinados.",
     status: "revisar",
   },
   {
